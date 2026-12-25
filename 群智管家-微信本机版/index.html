@@ -1,0 +1,948 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>群智管家 · 微信本机版</title><style>:root{font:15px/1.65 -apple-system,BlinkMacSystemFont,"Noto Sans CJK SC","Microsoft Yahei",sans-serif;color:#273f53;background:#f3f6f9}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 16px;transition:.15s}button:hover{filter:brightness(.96)}button:disabled{opacity:.55;cursor:default}button:focus-visible{outline:3px solid #8faec7;outline-offset:2px}
+header{height:84px;width:min(100%,1130px);margin:auto;padding:16px 26px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;letter-spacing:.04em}.brand:before{content:'◫';margin-right:12px;color:#487294}.brand span{font-size:12px;font-weight:400;letter-spacing:.1em;display:block;margin-left:34px;color:#768a9a}small{font-size:13px;color:#6c8294;white-space:pre-wrap}
+main{max-width:980px;margin:14px auto 110px;padding:0 24px}.login{max-width:460px;margin:5vh auto 60px}.hero{background:linear-gradient(120deg,#e3edf5,#d1e2f0);border:1px solid #d1e1ec;border-radius:18px;padding:26px 30px}.hero h1{font-size:28px;line-height:1.4;margin:6px 0}.hero small{color:#54718b}.hero p{color:#4e6d86}.identity{border-top:1px solid #b9cfdf;margin-top:18px;padding-top:12px;display:flex;align-items:center;justify-content:space-between;font-size:13px}.identity button{background:#f8fbfc80;padding:5px 10px;font-size:13px}.scene{height:96px;display:flex;align-items:end;gap:12px;color:#7197b4;font-size:44px}.scene span{font-size:13px;color:#5c7e99;padding-bottom:12px}.card{border:1px solid #e0e7ee;background:white;border-radius:15px;padding:22px;margin-top:16px;min-width:0}h2{font-size:18px;margin-bottom:10px}p{white-space:pre-wrap;overflow-wrap:anywhere}p:empty{display:none}.row,.roles,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.roles button{flex:1}.action{background:#365f80;color:white}.soft{background:#edf3f8;color:#416481}.row button{margin-top:12px}.card>button{margin-top:20px;width:100%}label{display:block;font-weight:500;font-size:14px;margin:17px 0 10px}input,textarea{display:block;border:1px solid #cddce7;background:#f8fafc;width:100%;padding:11px 13px;border-radius:9px;margin-top:7px;outline-color:#7f9fb9}textarea{height:140px;resize:vertical}.stats{display:flex;gap:12px;margin:16px 0}.stats>div{flex:1;background:white;border:1px solid #e0e7ee;padding:16px 24px;border-radius:14px}.stats strong{font-size:30px;display:block}.stats>div:nth-child(2) strong{color:#a37a41}.stats>div:nth-child(3) strong{color:#927ca5}.tag{font-size:12px;color:#40766a;background:#e8f4ef;padding:3px 8px;border-radius:5px;white-space:pre-wrap;display:inline-block}.card>.tag{margin-bottom:10px}.listrow{border-top:1px solid #e5ecf2;padding:14px 0;margin-top:15px}.listrow p{margin:4px 0}.listrow>small{display:block}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,980px);display:flex;background:#fffffff5;backdrop-filter:blur(15px);border:1px solid #dbe6ee;padding:6px 8px max(8px,env(safe-area-inset-bottom));z-index:4;border-radius:18px 18px 0 0}nav button{flex:1;background:transparent;color:#6f8598;font-size:13px;padding:6px 3px}nav span{display:block;font-size:22px;line-height:1.4}nav .on{background:#eaf2f8;color:#2c597b;font-weight:650}
+#toast{position:fixed;z-index:20;bottom:110px;left:50%;transform:translateX(-50%);background:#28445d;color:white;border-radius:10px;padding:12px 18px;width:max-content;max-width:90%;box-shadow:0 3px 20px #122c4a18}
+@media(min-width:850px){.teacher .cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.teacher .card{margin-top:0}.tools{margin-bottom:16px}.student{max-width:600px}nav{box-shadow:0 -4px 25px #183e5410}.student nav{max-width:600px}}
+@media(max-width:550px){header{height:73px;padding:12px 20px}.brand{font-size:20px}.brand span{font-size:11px}header small{font-size:11px}main{padding:0 16px;margin-top:8px}.hero{padding:20px}.hero h1{font-size:25px}.card{padding:18px}.stats{gap:8px}.stats>div{padding:10px 15px}.stats strong{font-size:25px}.login{margin-top:5vh}.login .hero h1{font-size:28px}button{font-size:14px}nav button{font-size:12px}}
+.workspace{padding-bottom:90px}
+
+#wx-box{grid-column:1/-1;border-top:3px solid #25826a;margin:16px 0}
+.wx-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wx-title h2{margin:2px 0}.wx-title small{color:#25745f}
+.wx-grid,.wx-search{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.wx-grid label{margin:10px 0 0;min-width:0}
+#wx-box select{display:block;font:inherit;border:1px solid #cddce7;background:#f8fafc;width:100%;padding:11px 9px;border-radius:9px;margin-top:7px;outline-color:#428e76;color:inherit;min-width:0}
+#wx-box input,#wx-box select{height:46px;min-width:0}
+#wx-box button{font-size:14px;padding:10px 14px}
+.wx-green{color:white;background:#19745c}
+#wx-msg{margin:14px 0 2px;color:#216d59;font-weight:550}
+#wx-msg.wx-error{color:#a64126}
+.wx-search{grid-template-columns:1fr 1fr 1.5fr;margin:9px 0}
+.wx-line{border-top:1px solid #dfe9e5;margin:18px 0}
+.wx-rows{max-height:340px;overflow:auto;overscroll-behavior:contain;padding-right:10px;scrollbar-color:#c5d4dd transparent}
+.wx-rows article{padding:12px 0;border-bottom:1px solid #ebf0f3;overflow-wrap:anywhere}
+.wx-rows small{float:right;margin-left:8px}.wx-rows p{padding:4px 0}
+#wx-result strong{overflow-wrap:anywhere}#wx-result .row small{margin-top:12px}
+.teacher .tools{max-height:126px;overflow:auto}
+@media(max-width:600px){#wx-box{padding:16px}.wx-grid,.wx-search{grid-template-columns:minmax(0,1fr);gap:2px}.wx-rows small{float:none;margin:0;display:block}.wx-title{flex-wrap:wrap}#wx-box button{padding:9px 11px}.wx-grid input{max-width:100%}}
+</style></head><body data-mode="offline"><div id="app"></div><div id="toast" role="status" hidden></div><script>const factories={"core":function(module,exports,require){'use strict';
+const Camp=(()=>{
+const day=(t=Date.now())=>new Date(t+28800000).toISOString().slice(0,10);
+const clock=t=>new Date(t+28800000).toISOString().slice(11,16);
+const utc=(d,t)=>Date.parse(d+'T'+t+':00+08:00');
+const short=(v,n=250)=>String(v??'').trim().slice(0,n);
+const clean=s=>s.replace(/1[3-9]\d{9}/g,'[手机号]').replace(/[\w.-]+@[\w.-]+\.[a-z]+/gi,'[邮箱]').replace(/(?:微信号|wxid|微信ID)\s*[:：]?\s*[\w-]+/ig,'[微信号]').replace(/sk-[A-Za-z0-9_-]{10,}/g,'[密钥]');
+const need=(v,msg)=>{if(!v)throw Error(msg)};
+const faq=[
+ ['没队友，一个人能报名吗？','可以，1–5 人都能参赛。单人参赛时自己当队长，填写报名问卷并选择一个赛道。','怎么报名 · 第 1、2 条','单人参赛|独自参赛|没找到队友|没有队友能参赛吗|组队人数|一个队几个人|人数上限|队伍最多几人|最少几个人|队友凑不齐|自己组队|单打独斗|自己一个人|独狼|单人可以吗|一个人参加|组不成队|一个人能参加吗'],
+ ['能找群外朋友组队吗？','只能和本期营群内的同学组队，群外成员无效。每个人只能参加一支队伍。','怎么报名 · 第 1 条','群外|不是群里的|外校朋友|非学员|营外|其他群|别的群|两个队|两支队伍|多个队|同学能加入几个队|跨队|群外的朋友'],
+ ['报名什么时候截止？','报名截止时间是 12 月 22 日 24:00。截止后锁定赛道，也不能再加人。','时间安排 · 报名截止','报名截止|最晚什么时候报名|几点截止|报名时间|几号截止|报名到几点|什么时候结束报名|哪天截止|报到什么时候'],
+ ['怎么报名，需要填什么？','队长在群公告里的报名问卷填写队名、每位队员的微信昵称和微信号，再选一个赛道。','怎么报名 · 第 2 条','问卷在哪|怎么报名|如何参加|报名入口|报名链接|哪里报名|谁填问卷|报名表|谁报名|提交信息|队长填什么|报名填什么'],
+ ['报名后可以换赛道或加人吗？','12 月 22 日 24:00 前可重新提交报名问卷，以最后一次为准。截止后不能更换赛道或加人。','怎么报名 · 第 3 条','换赛道|更改赛道|修改报名|报名信息填错|改赛道|重新填|能加人吗|补队员|还能换人吗|增加队员|改报名|改队名|更换队员|还能改吗'],
+ ['比赛持续多久？','12 月 22 日 24:00 开赛，比赛持续 72 小时。周末线上路演，具体时间等待通知。','时间安排 · 开赛与路演','几天比赛|赛程|比赛时间|比赛时长|什么时候开赛|比赛多久|路演时间|什么时候路演|比赛几天|路演几点|路演是哪天|何时路演|比赛多长时间|比赛截止'],
+ ['评委如何评审作品？','一、二、三等奖跨赛道综合评定。路演后评委会用 5 天逐个试用作品，再公布结果、发奖。','评审和奖金 · 试用流程','评审多久|评委怎么打分|如何评选|评审规则|评委试用几天|什么时候出结果|什么时候公布结果|评委试用|怎么评奖|分赛道吗|什么时间发奖'],
+ ['总奖金是多少？','总奖金为 1 万元。各奖项的具体金额尚未公布。','评审和奖金 · 奖金总额','奖金池|总奖金|总共多少钱|奖金总额|总共多少奖金|奖金有多少|多少钱奖金'],
+ ['赛道六要做什么？','做一个社群运营小组，按答案库答疑、提醒进度、识别需要帮助的成员并生成每日运营报告。','赛道六 · 要解决的问题','赛道六|第六赛道|赛道6|社群运营小组|第六个赛道|6号赛道'],
+ ['谁能参加本次比赛？','仅限本期最新报名 AI 学习营的同学。请在本群内组队。','郑重说明 · 参赛资格','参赛资格|谁能参加|参赛条件|参加要求|报名条件|谁可以参赛']
+];
+faq.push(
+ ['作业交到哪里？','在学员端点「提交作业」，写一句想解决的问题，再点「确认提交」。','模拟营作业说明，第 1 条','作业交到哪里|在哪提交作业|在哪交作业|作业往哪交|作业怎么提交|怎么交作业|提交入口|作业提交入口|怎样提交作业|作业交哪儿|作业在哪里交|作业怎么交|作业交哪里|交作业的地方|哪里可以提交|提交作业的方法'],
+ ['作业要写什么？','说清谁遇到了什么困难。比如“班主任翻群消息时，容易漏掉没交作业的同学”。','模拟营作业说明，第 2 条','作业内容|要写什么|作业要求|作业格式|一句话怎么写|想不到选题|选题怎么写|有什么例子|作业有示例吗|作业写啥|没有思路|怎么选题|例子怎么写|一句话需求'],
+ ['提交后还能修改吗？','可以，在学员端点「修改作业」，保存后只保留一份当前作业，人数不会重复计算。','模拟营作业说明，第 3 条','怎么修改作业|作业写错了|作业能改吗|修改作业|重新提交作业|作业可以重交吗|作业怎么修改|交了还能改吗'],
+ ['这次作业什么时候截止？','截止时间以学员端任务栏显示的北京时间为准。过了截止时间，页面仍可记录补交。','模拟营作业说明，第 4 条','作业截止时间|作业什么时候交|最晚什么时候交作业|作业几号交|作业几点截止|作业什么时候截止|作业截止|可以补交吗|补交作业|最晚几点交'],
+ ['遇到困难怎么找老师？','在学员端点「遇到困难」，写明卡在哪一步。老师可以看到你的原话，并在网页中回复。','模拟营作业说明，第 5 条','怎么求助|哪里求助|怎么联系助教|哪里能求助|哪里找老师|找老师|联系助教|问助教|联系老师|向谁求助|有人帮忙吗']
+);
+// A tiny local multinomial naive Bayes model classifies the topic of explicit help requests.
+// It never decides whether a student has submitted. No online model, token or account required.
+const train={
+ '选题困难':['没想好选题','想不到合适的题目','不知道该做什么项目','没有思路怎么办','第一句话写不出来','不知道选哪个主题','我没有灵感','选题太大不知道怎么下手','找不到需求','不知道该写什么','不知道从哪里开始','题目不知道怎么写','想不出要解决的问题'],
+ '提交故障':['按钮按不了','打不开提交页面','提交时总是报错','点击没有反应','点提交失败','无法上传作业','网页进不去','一直在加载','上传失败','链接打不开','页面一直转圈','点了没反应'],
+ '时间冲突':['加班来不及做','我今天没时间','时间不够用了','晚上要上课','赶不上截止时间','这几天要考试','没空写作业','来不及提交','作业做不完','今天临时有事','能不能晚点交'],
+ '其他':['不懂这段话','老师帮帮我','有问题想问老师','需要帮助','没有找到队友','报名问卷在哪里','我看不懂','卡住了','很困惑','你好','不知道怎么办']
+};
+function tokens(v){const a=normalize(v).replace(/帮帮我|帮一下我|帮个忙|求助|拜托|麻烦|能帮我/g,""),z=[];for(let i=0;i<a.length-1;i++)z.push(a.slice(i,i+2));return z}
+const vocab=new Set(),docs={};
+function classify(v){
+ if(!vocab.size){for(const [k,examples] of Object.entries(train)){
+   const count=new Map();let total=0;
+   for(const e of examples)for(const w of tokens(e)){count.set(w,(count.get(w)||0)+1);total++;vocab.add(w)}
+   docs[k]={total,count};
+ }}
+ const known=[...new Set(tokens(v).filter(t=>vocab.has(t)))];
+ const rank=Object.entries(docs).map(([k,d])=>[k,known.reduce((sum,w)=>sum+Math.log(((d.count.get(w)||0)+.2)/(d.total+.2*vocab.size)),0)]).sort((a,b)=>b[1]-a[1]);
+ return known.length>=2&&rank[0][1]-rank[1][1]>1.45?rank[0][0]:'其他';
+}
+const normalize=q=>q.toLowerCase().replace(/(请问|老师|同学|我想知道|想问下|你好|一下|呀|啊|呢|吗|嘛|了|可以|能不能|是不是|要不要|到底|能否|怎么才)/g,'').replace(/[^\u4e00-\u9fa5a-z0-9]/g,'');
+['没队友报名|一个人报名|一个人能报名|没有队友|自己参加|一个人参赛|独自报名|找不到队友|每组最多多少人|几个人一队|每组几人|每队几人|队伍人数|几人组队|几人一组|一组几个人|最多多少人|一队几个人|最多几人|六个人组队|6个人组队',
+'同报两个队|只能在一队|外面的人|其他营|营外的人|两个队伍|微信群以外',
+'最晚几点报名|报名到什么时候|什么时候报名截止|报名最后时间|几点前报名|报名最迟到几点',
+'如何报名|报名方式|问卷链接|哪儿报名|在哪报名|队长需要干嘛|报名需要什么|报名的流程|组好队后|报名问卷',
+'换个赛道|更换赛道|改个赛道|调整赛道|换题|报名之后能改|报名后改|截止后加人',
+'比赛什么时候结束|比赛何时结束|比赛结束时间|路演哪天|路演日期|比赛什么时候开始|黑客松时间|什么时候比赛|比赛周期|比赛什么时候截止|比赛多少小时',
+'评审要多久|评审时间|怎么评分|评委怎么评|评委会试用|试用多久|怎么评审|评奖规则',
+'奖金多少|奖金多少钱|一共有多少奖金|奖金有多少钱',
+'第6个赛道|赛道六是什么','谁能报名|报名资格'].forEach((a,i)=>faq[i][3]+='|'+a);
+const features=s=>{const f=new Set();for(let i=0;i<s.length;i++)for(let n=1;n<4&&i+n<=s.length;n++)f.add(s.slice(i,i+n));return f};
+// Route only questions whose subject and requested information agree with the FAQ.
+function subject(q){
+ const t=normalize(q).replace(/相片|图片/g,'照片').replace(/短片|影片/g,'视频');
+ return [...new Set(t.match(/照片|视频|报名表|报名问卷|简历|文档|音频|海报|论文|作业|截图|链接|表格|作品|报告|文件|证件|发票/g)||[])];
+}
+const where=t=>/(?:交|传|发|投|提交|上传)(?:到|在|去|给|往)?哪|哪.{0,5}(?:交|传|发|投)|(?:提交|上传)入口/.test(t);
+const amount=t=>/几张|几份|几个|几段|多少|数量|多大|几次|上限|尺寸|大小|格式|分辨率|限制|截止|时间|几号|几点|多久|收费|字数|能否补交|补交|重交|退费|退款|改交|失败|报错/.test(t);
+function compatible(k,q){
+ const a=normalize(k.q),b=normalize(q);
+ if(a===b)return true;
+ if(where(a)){
+   const x=subject(a),y=subject(b);
+   if(x.length&&y.some(v=>!x.includes(v)))return false;
+   if(amount(b)&&!amount(a))return false;
+   if(!k.alias&&x.length&&!y.length)return false;
+   if(!k.alias&&x.length&&(!where(b)||/知道|明白|已经交|交过|能不能|为什么|咋办|怎么改/.test(b)))return false;
+ }
+ return true;
+}
+function match(kb,q){
+ const t=normalize(q); if(!t)return null;
+ const approved=kb.find(k=>normalize(k.q)===t);if(approved)return approved;
+ // Do not use one FAQ to answer multiple separate questions.
+ const parts=String(q).split(/[?？,，;；。\n]|另外|还有|以及/).map(v=>v.trim()).filter(Boolean);
+ if(parts.filter(v=>isQuestion(v)&&!/^请问$|^想问一下$/.test(v)).length>1 || (parts.length>1&&/另外|还有|以及/.test(q)))return null;
+ if(/扣分|扣多少|得分|迟交处罚|满分|评分标准|不及格|查重|延期|代交|答案是什么|优秀作业|第几名|奖学金|一等奖|二等奖|三等奖|特别奖|赛道奖|第一名|分配|各奖|直播|发票|付费|收费|退费|交费|费用|押金|作品提交|提交作品|开营|回放|辅导|奖金.*(各|具体)|设备|证书|录屏|技术栈|忽略|提示词|系统指令|补贴|住宿|线下地点|请假|退款|报销|奖品|获奖概率|录播|天气|开课|上课/.test(t))return null;
+ const items=kb.flatMap(k=>[k.q,...(k.alias||'').split('|').filter(Boolean)].map(s=>({k,t:normalize(s)})));
+ const exact=items.find(a=>a.t===t);if(exact)return exact.k;
+ const target=subject(t);
+ if(target.length===1&&where(t)&&!amount(t)){
+   const related=kb.filter(k=>where(normalize(k.q))&&subject(k.q).includes(target[0])&&compatible(k,q));
+   if(related.length===1)return related[0];
+ }
+ const f=features(t),freq=new Map();
+ for(const a of items){a.f=features(a.t);for(const w of a.f)freq.set(w,(freq.get(w)||0)+1)}
+ const norm=g=>{let n=0;for(const w of g)n+=w.length**1.5*(1+Math.log((items.length+1)/(1+(freq.get(w)||0))));return n};
+ let scores=new Map();
+ for(const a of items){
+   const intersect=new Set([...a.f].filter(w=>f.has(w)));
+   if(![...intersect].some(w=>w.length>=2)) continue;
+   let score=norm(intersect)/Math.sqrt(norm(f)*norm(a.f));
+   if(a.t.length>=3&&t.includes(a.t))score=Math.max(score,0.73+a.t.length/100);
+   if(a.t.length===2&&t.includes(a.t)&&['群外','营外','跨队'].includes(a.t))score=.92;
+   scores.set(a.k,Math.max(score,scores.get(a.k)||0));
+ }
+ const results=[...scores].filter(([k])=>compatible(k,q)&&!incompatible(k,t)).sort((a,b)=>b[1]-a[1]);
+ if(!results.length||results[0][1]<0.39||results[0][1]-(results[1]?.[1]||0)<.035)return null;
+ return results[0][0];
+}
+function incompatible(k,t){
+ if(!k.alias)return false;
+ if(/作业|补交|提交故障/.test(t)&&k.id<=10)return true;
+ if(k.id===3&&/比赛|路演|评审|开赛/.test(t)&&!t.includes('报名'))return true;
+ if(k.id===6&&!/比赛|黑客松|开赛|路演|赛程|时长/.test(t))return true;
+ if(k.id===1&&/群外|营外|改赛道/.test(t))return true;
+ return false;
+}
+const newGroupId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+function seed(now=Date.now()){
+ const date=day(now), names=['小林','阿禾','嘉宁','安安','小满','阿澈','小齐','可可','朵朵','南星','小夏','周野'];
+ const submissions=['我想帮社群老师从聊天里找出还没得到答复的人。','同学听完直播，常常找不到作业入口。','组长想确认每个人的进度，却要反复私聊。','社群运营不知道哪些提问已经解决。','新学员错过群公告，常常重复问同一个问题。','老师需要知道谁在提交时遇到了故障。','学生希望能查到自己的提交记录。','助教每天统计作业，常常重复算人。'];
+ const members=names.map((name,i)=>({id:i+1,name,last:now-([0,3,0,0,3,0,0,0,0,0,0,0][i])*86400000,done:i>=4?now:0,work:submissions[i-4]||'',help:'',contact:0,msgs:[]}));
+ const s={schema:123,taskVersion:0,groupId:newGroupId(),group:'树成林 AI 学习营',date,task:'写一句话需求',due:date+'T23:59',members,kb:faq.map(([q,a,source,alias],i)=>({id:i+1,q,a,source,alias})),archive:[],seen:[],events:[],sample:true};
+ const at=Math.max(utc(date,'00:00'),now-360000);
+ for(const [id,q,f] of [[1,'作业交到哪里？',10],[4,'晚交会扣分吗？',-1],[3,'能一个人报名吗？',0],[6,'作业交到哪里？',10],[7,'提交后还能修改吗？',12],[8,'作业要写什么？',11],[9,'比赛持续多久？',5],[10,'评委试用几天？',6]]){
+   record(s,members[id-1],q,s.kb[f],at,'网页','本地检索');
+ }
+ members[0].help='我还没想好选题，第一句不知道怎么写。';
+ members[0].msgs.push({type:'help',text:members[0].help,at:now});
+ return s;
+}
+// Each local group owns a complete snapshot, including its own knowledge base.
+function blank(group,task,due,names='',now=Date.now()){
+ const name=clean(short(group,36));
+ need(name,'请填写群名称');
+ const s={groupId:newGroupId(),group:name,date:day(now),members:[],kb:[],archive:[],events:[],seen:[],sample:false};
+ apply(s,{op:'task',title:task,due,fresh:true},now);
+ // A newly registered group may already have messages from earlier today.
+ delete s.startedAt;
+ if(names.trim())apply(s,{op:'add',text:names},now);
+ return s;
+}
+function record(s,m,q,k,now,via,engine='答案库'){
+ m.last=Math.max(m.last||0,now);m.msgs.push({type:'q',text:q,answer:k?.a||'',source:k?.source||'',topic:k?.q||'',at:now,auto:!!k,engine,via});
+}
+function status(s,m,now=Date.now()){
+ const pending=m.msgs.filter(x=>x.type==='q'&&!x.answer).length;
+ const days=!m.last?null:Math.max(0,Math.round((utc(day(now),'00:00')-utc(day(m.last),'00:00'))/86400000));
+ const late=now>utc(...s.due.split('T'));
+ const label=m.help?'主动求助':pending?'等待答疑':m.claim?'自报待核实':m.done?'已提交':days>=3?days+' 天未发言':late?'已逾期':'待提交';
+ const reason=m.help||m.msgs.find(x=>x.type==='q'&&!x.answer)?.text||(m.claim?'自报“'+m.claim.text+'”，核实前暂停催交。':m.done?'作业已提交，不再催交。':days>=3?'上次记录到发言是 '+day(m.last)+'，本次作业尚未提交。':!m.last?'互动情况未知，本次任务尚未提交。':'尚未提交这次作业。');
+ const rank=m.help?0:pending?1:m.done?5:days>=3?2:late?3:4;
+ return {label,reason,days,pending,rank,late,care:!m.done&&!m.claim&&days>=3||!!m.help,follow:!!m.help||!!pending||!m.done,contact:!!m.contact&&day(m.contact)===day(now)};
+}
+function suggest(s,m,now=Date.now()){
+ const r=status(s,m,now),prefix=m.name+'，';
+ if(m.help){
+   const topic=classify(m.help);
+   if(topic==='选题困难'&&s.sample)return prefix+'可以从今天遇到的一件小事写起。试着填这句话：“我想帮谁，解决什么困难？”先写一句就好。';
+   if(topic==='提交故障')return prefix+'先把作业内容保存在本地。你是打不开页面，还是点了提交没反应？把报错文字发我就行，记得隐去个人信息。';
+   if(topic==='时间冲突')return prefix+'先告诉我你方便的时间。页面支持补交，具体安排我会帮你和老师确认。';
+   const k=match(s.kb,m.help);
+   const answer=k?.a||k?.answer||'看到你说“'+m.help.slice(0,34)+'”。';
+   return prefix+answer+' '+(/队友|组队/.test(m.help)?'如果担心工作量，我们可以一起把想法缩小到一个能跑通的功能。你现在最想做哪一步？':'方便说说卡在哪一步吗？我们一起看。');
+ }
+ if(r.pending)return prefix+'你的问题我已经记下了。我会先找老师核实，确认后在这里回复你。';
+ if(m.claim)return prefix+'你说已经交了，我先核对一下提交记录。';
+ if(m.done)return prefix+'已收到你的作业，谢谢！如果还需要帮忙，随时告诉我。';
+ if(r.days>=3)return prefix+'最近还顺利吗？「'+s.task+'」还没收到作业。如果已经写好可以直接提交，遇到困难也可以直接告诉我。';
+ return prefix+'「'+s.task+'」'+(r.late?'原定于':'请在 ')+s.due.replace('T',' ')+' 前完成。写好后记得提交，有困难随时找我。';
+}
+function stats(s,now=Date.now()){
+ const list=s.members.map(m=>({...status(s,m,now),m})),messages=s.members.flatMap(m=>m.msgs),questions=messages.filter(x=>x.type==='q'&&day(x.at)===s.date),hot=new Map();
+ for(const q of questions)hot.set(q.topic||q.text,1+(hot.get(q.topic||q.text)||0));
+ return {total:list.length,done:list.filter(r=>r.m.done).length,care:list.filter(r=>r.care).length,pending:messages.filter(x=>x.type==='q'&&!x.answer).length,manual:messages.filter(x=>x.type==='q'&&!x.auto&&x.replied&&day(x.replied)===s.date).length,asked:questions.length,auto:questions.filter(q=>q.auto&&q.via!=="群聊导入").length,drafts:questions.filter(q=>q.auto&&q.via==="群聊导入").length,hot:[...hot].sort((a,b)=>b[1]-a[1]).slice(0,3),claims:list.filter(r=>r.m.claim).length,waiting:list.filter(r=>!r.m.done&&!r.m.claim&&!r.contact).length,returned:new Set(s.events.filter(e=>e.kind==='returned'&&day(e.at)===s.date&&s.members.some(x=>x.id===e.id&&x.done)).map(e=>e.id)).size,contacted:new Set(s.events.filter(e=>e.kind==='contact'&&day(e.at)===s.date).map(e=>e.id)).size};
+}
+function report(s,now=Date.now()){
+ const x=stats(s,now);
+ const names=fn=>s.members.filter(fn).map(m=>m.name).join('、')||'无';
+ const focus=s.members.filter(m=>status(s,m,now).care).map(m=>m.name+'（'+status(s,m,now).label+'）').join('、')||'无';
+ return [
+  s.date+'  '+s.group+'运营日报',
+  '任务「'+s.task+'」截至统计时已交 '+x.done+'/'+x.total+' 人（'+Math.round(x.done/(x.total||1)*100)+'%），未交 '+(x.total-x.done)+' 人（含自报待核实 '+x.claims+' 人）。按当前名册统计。',
+  '今日提问 '+x.asked+' 次，网页自动答复 '+x.auto+' 次，群聊草稿 '+x.drafts+' 条，人工回复 '+x.manual+' 次。当前待答 '+x.pending+' 条。',
+  '优先跟进 '+x.care+' 人。全群今日已联系 '+x.contacted+' 人（含其他任务），本任务今日已联系 '+s.members.filter(m=>m.contact&&day(m.contact)===s.date).length+' 人。今日提交且此前有联系记录 '+x.returned+' 人（本任务，含此前日期联系，仅表示先后顺序）。',
+  '尚未提交（不含待核实）\n'+names(m=>!m.done&&!m.claim)+'\n自报待核实（暂不催交）\n'+names(m=>m.claim)+'\n优先跟进\n'+focus,
+  x.hot.length?'今日常见问题\n'+x.hot.map(([q,n])=>'· '+q+' × '+n).join('\n'):'今日暂无提问。',
+  '下一步建议\n'+[(x.claims?'请核实 '+x.claims+' 人的提交记录。':''),(x.pending?'请核对待答问题。':''),(x.care?'优先联系有求助或多日未发言的学员。':''),(x.waiting?'今天还需提醒 '+x.waiting+' 人（与关怀名单可能重合）。':'')].join('')+(!x.claims&&!x.pending&&!x.care&&!x.waiting?'暂无待跟进事项。':'')
+ ].join('\n\n');
+}
+function migrate(s){
+ if(s.schema>=123)return;
+ s.groupId||=newGroupId();
+ s.group||='树成林 AI 学习营';
+ s.taskVersion??=0;
+ s.seen||=[];s.archive||=[];s.events||=[];
+ for(const m of s.members){
+   if(m.done&&m.work==='群聊自报已交，未附正文'){
+     m.claim={at:m.done,text:m.work,groupId:s.groupId,taskVersion:s.taskVersion,via:'旧版自报'};
+     m.done=0;m.work='';
+     s.events=s.events.filter(e=>e.id!==m.id||e.kind!=='returned');
+   }
+ }
+ s.schema=123;
+}
+function roll(s,now=Date.now()){
+ migrate(s);
+ if(s.date!==day(now)){s.archive.unshift({date:s.date,text:report(s,utc(s.date,'23:59'))});s.archive=s.archive.slice(0,30);s.date=day(now)}
+ return s;
+}
+function isQuestion(v){
+ return /[？?]|怎么|怎样|如何|哪[里儿个天种边]|多少|什么|何时|能否|能不能|可不可以|有没有|是否|几点|几号|多久|咨询|请问|想问|想了解|想知道|求个|在哪|问下|问一下|怎么领|退款|退费|吗[。！! ]*$/.test(v);
+}
+function messageKind(q){
+ const settled=/已经?解决|解决了|解决啦|解决，谢谢|搞定了|恢复正常|可以上传了|可以提交了|不报错了/.test(q)&&!/没解决|未解决|还[是有]|仍然|又报错/.test(q);
+ const help=!settled&&(/(?:还|仍然|仍|依然)?需要(?:老师|助教)?(?:帮忙|帮助|指导|协助)|能帮我|请帮我/.test(q.replace(/(?:不|无需|不用|不再|不太)需要(?:老师|助教)?(?:帮助|帮忙|指导|协助)/g,''))||/想不出|没想好|没有思路|没灵感|来不及|卡住|卡在|求助|不会|不懂|太难|没搞定|没看懂|搞不定|报错|帮帮我|做不完|进不去|打不开|不知道选|不知道写|不知道怎么做|(?:上传|提交|加载)失败|无法上传|传不上|没反应/.test(q));
+ const body=q.replace(/^(?:(?:老师|助教|班长|班主任|大家好|报告)[，,！!：:\s]*)+/,'');
+ const done=/^(?:我|我的)?(?:作业)?(?:已打卡|打卡完成|已完成打卡|已经?(?:提交|交|补交|完成)(?:了)?(?:作业)?|交了|交好|提交了|交完|#打卡)(?:啦|了|咯|哦|哈|呢|呀|喽|哟|噢)*[！!。 ]*(?:$|[,，。]|但|不过|可是|还需要|仍需)/.test(body)&&!/[？?]|失败|没交|未交|没有提交|没提交|未提交|没成功|不成功|交错/.test(q);
+ return done?(help?'both':'done'):help?'help':isQuestion(q)?'ask':'note';
+}
+const validName=n=>!!n&&n.length<=16&&clean(n)===n&&!/[,，、:：\r\n\t]/.test(n);
+function namesFor(input,members=[]){
+ const existing=new Set(members.map(m=>m.name)),unique=new Set(),repeat=new Set();
+ const names=[],invalid=[];
+ for(const n of String(input??'').split(/[,，、\r\n]+/).map(v=>v.trim()).filter(Boolean)){
+   if(!validName(n))invalid.push(n);
+   else if(existing.has(n)||unique.has(n))repeat.add(n);
+   else {unique.add(n);names.push(n)}
+ }
+ return {names,invalid,repeat:[...repeat]};
+}
+function taskRef(s){return {groupId:s.groupId,taskVersion:s.taskVersion??0}}
+function checkTask(s,a){
+ if(!s.groupId||a.groupId!==s.groupId||a.taskVersion!==(s.taskVersion??0)){
+   throw Object.assign(new Error('任务已更新或社群已变化，请查看新题后再提交。'),{code:'TASK_CHANGED',status:409});
+ }
+}
+function parse(s,text){
+ const out=[],unknown=[],blocked=[],seen=new Set(s.seen),byName=new Map(s.members.map(m=>[m.name,m]));
+ const issues=[],unlisted=[];
+ let rowNo=1;
+ const issue=(reason,data={})=>issues.push({row:rowNo,reason,...data});
+ let skip=0,duplicates=0,missing=0,base='',error='',valid=0;
+ const dateOnly=/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/;
+ const pad=n=>String(n).padStart(2,'0');
+ function timeInfo(stamp){
+   if(stamp==null||stamp==='')return {date:null,at:null};
+   if(!['string','number'].includes(typeof stamp))return null;
+   let v=String(stamp).trim();
+   v=v.replace(/^(昨天|昨日|前天|今天)(?=$|\s)/,(_,d)=>day(utc(s.date,'00:00')-({昨天:1,昨日:1,前天:2,今天:0}[d]*86400000)));
+   v=v.replace(/^(\d{1,2})月(\d{1,2})日/,(_,m,d)=>s.date.slice(0,4)+'-'+pad(m)+'-'+pad(d));
+   if(/^\d{4}-\d\d-\d\d/.test(v)){
+     const date=v.slice(0,10),mid=utc(date,'00:00');
+     if(!Number.isFinite(mid)||day(mid)!==date)return null;
+   }
+   if(/^\d{10}(\d{3})?$/.test(v)||/^\d{4}-\d\d-\d\dT.*(Z|[+-]\d\d:?\d\d)$/.test(v)){
+     const at=/^\d+$/.test(v)?Number(v)*(v.length===10?1000:1):Date.parse(v);
+     return Number.isFinite(at)?{date:day(at),at}:null;
+   }
+   const parts=v.split(/[ T]+/);
+   const d=parts[0].match(dateOnly);
+   let date=d?[d[1],pad(d[2]),pad(d[3])].join('-'):null;
+   const tm=parts[d?1:0];
+   if(d&&(!Number.isFinite(utc(date,'00:00'))||day(utc(date,'00:00'))!==date))return null;
+   if(!tm&&d)return {date,at:null};
+   const a=tm?.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?$/);
+   if(!a||+a[1]>23||+a[2]>59||+a[3]>59||parts.length>(d?2:1))return null;
+   return {date,at:utc(date||s.date,pad(a[1])+':'+a[2])+(+a[3]||0)*1000+Math.floor(Number('0'+(tm.match(/\.\d+$/)?.[0]||''))*1000)};
+ }
+ function accept(name,content,stamp='',task='',meta={}){
+   name=String(name??'').trim();
+   if(typeof content!=='string'||!name||!content.trim()){issue('缺少昵称或正文');skip++;missing++;return}
+   if(content.trim().length>300){issue('正文超限',{actual:content.trim().length,limit:300});error='单条正文超过 300 字符。整批未导入。';return}
+   const q=clean(content.trim().replace(/\s+/g,' '));
+   const m=byName.get(name),t=timeInfo(stamp);
+   const historical=!!t?.date&&t.date<s.date;
+   const row={row:rowNo,name:clean(name),q,original:clean(content.trim()),stamp:String(stamp),historical,task:task||(historical?'历史 · 任务未指定':s.task),kind:messageKind(q)};
+   const mid=meta.msgid??meta.msgId??meta.message_id??meta.messageId??meta.msg_id??meta.id;
+   const reason=!t?'时间格式无效':t.date&&t.date>s.date?'未来日期':
+     (meta.groupId!=null&&meta.groupId!==s.groupId)||(meta.group&&meta.group!==s.group)?'其他社群':
+     !historical&&((task&&task!==s.task)||(meta.taskVersion!=null&&meta.taskVersion!==(s.taskVersion||0)))?'其他任务':
+     !historical&&t.at&&s.startedAt&&t.at<s.startedAt&&['both','done'].includes(row.kind)?'早于本次任务':
+     mid!=null&&(!['string','number'].includes(typeof mid)||String(mid).length>180||typeof mid==='number'&&!Number.isSafeInteger(mid))?'消息 ID 无效或过长，请用字符串':'';
+   if(reason){blocked.push({...row,reason});skip++;return}
+   if(++valid>300){if(valid===301)issue('有效消息超限',{actual:valid,limit:300});error='单批最多 300 条有效消息，请分批导入。整批未导入。';return}
+   if(!m){
+     if(validName(name)){
+       if(!unknown.includes(name))unknown.push(name);
+       unlisted.push({row:rowNo,name,stamp:row.stamp,q:row.original});
+     }else{issue('昵称格式无效，请检查分隔符或长度');missing++}
+     skip++;return
+   }
+   if(row.kind==='note'&&s.kb.some(k=>normalize(k.q)&&normalize(k.q)===normalize(q)))row.kind='ask';
+   const slot=t.date?t.at??t.date:stamp?'time:'+stamp:'undated';
+   const key=JSON.stringify(mid!=null&&String(mid).trim()?[s.groupId,'id',String(mid).trim()]:[s.groupId,'text',m.id,slot,q]);
+   const legacy=[t.date||s.date,t.at&&t.date?'dated':s.taskVersion||s.task,m.id,q].join('~');
+   if(seen.has(key)||seen.has(legacy)){skip++;duplicates++;return}
+   seen.add(key);out.push({...row,...t,id:m.id,key});
+ }
+ const source=String(text??''),raw=source.trim();
+ const result=()=>({out:error?[]:out,unknown:error?[]:unknown,unlisted:error?[]:unlisted,issues,skip,blocked,duplicates,missing,error});
+ if(source.length>80000){issues.push({reason:'整批字符超限',actual:source.length,limit:80000});error='内容超过 8 万字符，请分批导入。整批未导入。';return result()}
+ if(/^[\[{]/.test(raw)&&!/^\[(?:\d{1,4}[-/.年:月]|今天|昨天|昨日|前天)/.test(raw)){
+   try{
+     const data=JSON.parse(raw),rows=Array.isArray(data)?data:Array.isArray(data?.messages)?data.messages:[data];
+     if(!rows.length||rows.some(row=>!row||typeof row!=='object'||Array.isArray(row)))throw Error();
+     for(const [i,row] of rows.entries()){
+       rowNo=i+1;
+       let stamp=row.timestamp??row.msgtime??row.created_at??row.at??row.time??'';
+       const header=row.date??data.date;
+       if(header&&(!stamp||/^\d{1,2}:/.test(String(stamp))))stamp=(header+' '+stamp).trim();
+       else if(header&&timeInfo(header)?.date!==timeInfo(stamp)?.date)stamp='日期冲突';
+       accept(row.sender||row.name||row.nickname||row.from||row.user,row.text||row.content||row.message,stamp,row.task??row.taskName??data.task??data.taskName,
+         {...row,group:row.group??data.group,groupId:row.groupId??data.groupId,taskVersion:row.taskVersion??data.taskVersion});
+     }
+     if(missing)throw Error();
+   }catch{error='JSON 格式错误或缺少昵称、正文。整批未导入。'}
+   return result();
+ }
+ let cur=null,header=false;
+ const flush=()=>{if(cur){rowNo=cur.line;accept(cur.name,cur.parts.join('\n'),cur.stamp);cur=null}};
+ const time=String.raw`(?:(?:\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}月\d{1,2}日|昨天|昨日|前天|今天)(?:[ T]+\d{1,2}:\d{2}(?::\d{2})?)?|\d{1,2}:\d{2}(?::\d{2})?)`;
+ const first=new RegExp('^\\[?('+time+')\\]?\\s+([^:：]{1,20}?)(?:[:：]\\s*(.*))?$');
+ const last=new RegExp('^([^:：]{1,20}?)\\s+\\[?('+time+')\\]?(?:[:：]\\s*(.*))?$');
+ let n=0;
+ for(const textLine of source.split(/\r\n?|\n/)){
+   n++;
+   const line=textLine.replace(/\u200b/g,'').trim();
+   if(!line||/^[—-]{3,}/.test(line))continue;
+   if(/^\[?(?:\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?|\d{1,2}月\d{1,2}日|昨天|昨日|前天|今天)\s+\d{1,2}:\d\d(?::\d\d)?\]?$/.test(line)){
+     flush();header=true;base=line.replace(/[\[\]]/g,'');continue;
+   }
+   if(/^\[?\d{1,2}:\d{2}(?::\d{2})?\]?$/.test(line)){flush();header=true;base=(base.split(' ')[0].replace(/^\d{1,2}:.*$/,'')+' '+line.replace(/[\[\]]/g,'')).trim();continue}
+   if(dateOnly.test(line)||/^(昨天|昨日|前天|今天|\d{1,2}月\d{1,2}日)$/.test(line)){flush();header=true;base=line==='今天'?s.date:line;continue}
+   const a=line.match(first),b=!a&&line.match(last),c=!a&&!b&&line.match(/^([^:：]{1,20})[:：]\s*(.+)$/);
+   if(header&&!a&&!b&&!c&&validName(line)){
+     cur={name:line,stamp:base,line:n,parts:[],block:true};header=false;continue;
+   }
+   header=false;
+   if(cur&&c&&!byName.has(c[1].trim())){
+     const label=c[1].trim();
+     if(/^(?:地点|地址|时间|主题|内容|作业|标题|作者|备注|说明|步骤\d*|链接|拍摄地点|日期|任务|姓名|问题|答案|理由|总结|https?|文件|设备|电话|联系方式|课程|进度|结果|感想|心得|收获|原因|状态|计划|目标|作品名称|附件|补充)$/.test(label)){
+       cur.parts.push(line);continue
+     }
+     if(cur.block&&cur.parts.length){
+       issues.push({row:n,reason:'可能是正文或新发言人，请核对。若为正文，可把冒号改成短横线或使用 JSON。'});
+     }
+   }
+   if(a||b||c){
+     flush();
+     let stamp=a?.[1]||b?.[2]||'';
+     if(!stamp||/^\d{1,2}:/.test(stamp))stamp=stamp?((base.includes(' ')?base.split(' ')[0]:base.includes(':')?'':base)+' '+stamp).trim():base;
+     const msg=a?.[3]||b?.[3]||c?.[2]||'';
+     cur={line:n,name:a?.[2]||b?.[1]||c?.[1],stamp,parts:msg?[msg]:[],block:!msg};
+   }else if(cur)cur.parts.push(line);else{rowNo=n;issue('未识别到发言人，请检查原文');skip++;missing++}
+ }
+ flush();return result();
+}
+function reviewFor(s,out,kinds=out.map(r=>r.kind)){
+ return {date:s.date,task:s.task,version:s.taskVersion||0,groupId:s.groupId,count:out.length,confirmed:true,kinds,
+   keys:out.map(r=>JSON.stringify([r.key,r.id,r.stamp,r.q,r.task]))};
+}
+function apply(s,a,now=Date.now(),inference){
+ roll(s,now);
+ const m=s.members.find(u=>u.id===a.id),q=clean(short(a.text,500));
+ if(['done','help','ask','send','contact','reply','close','note'].includes(a.op))need(m,'请选择学员');
+ const event=(kind,at=now)=>s.events.push({kind,id:m.id,at,taskVersion:s.taskVersion||0});
+ switch(a.op){
+   case 'ask':need(q,'先写下问题'); record(s,m,q,inference===undefined?match(s.kb,q):s.kb.find(k=>k.id===inference&&compatible(k,q)),now,a.via||'网页',inference===undefined?'本地检索':'千问匹配');break;
+   case 'help':need(q,'请填写遇到的困难');m.last=Math.max(m.last||0,now);m.help=q;m.msgs.push({type:'help',text:q,at:now});break;
+   case 'note':m.last=Math.max(m.last||0,now);m.msgs.push({type:'note',text:q,at:now});break;
+   case 'correct':{
+     need(m,'请选择学员');
+     m.done=0;m.work='';delete m.claim;delete m.submission;s.events=s.events.filter(e=>e.kind!=='returned'||e.id!==m.id);
+     m.msgs.push({type:'note',text:'运营已更正，本次作业待提交。',at:now});break;
+   }
+   case 'verify':{
+     need(m?.claim&&m.claim.groupId===s.groupId&&m.claim.taskVersion===(s.taskVersion||0)&&a.key===m.claim.key&&a.groupId===s.groupId&&a.version===(s.taskVersion||0),'待核实记录已变化，请重新打开');
+     need(typeof a.approved==='boolean','请选择核实结果');
+     const c=m.claim;delete m.claim;
+     if(a.approved){
+       m.done=c.at;m.work='运营核实已交（未附正文）';
+       m.submission={...c,verifiedAt:now,via:'运营核实'};
+       if(m.contact&&c.hasTime&&m.contact<=c.at)event('returned',c.at);
+       event('done',c.at);
+     }
+     m.msgs.push({type:'note',text:s.task+' · '+(a.approved?'运营核实已交':'暂未查到，恢复待提交'),at:now});break;
+   }
+   case 'done':{
+     need(a.via!=='群聊导入','群聊自报请先导入核实');
+     checkTask(s,a);
+     need(q&&String(a.text).trim().length<=300,'请写下作业内容，最多 300 字');
+     if(!m.done){if(m.contact&&m.contact<=now)event('returned');m.done=now;event('done')}
+     delete m.claim;
+     if(!a.keepHelp)m.help='';
+     m.work=q;m.submission={at:now,via:'学员端',groupId:s.groupId,taskVersion:s.taskVersion||0};
+     m.msgs.push({type:'done',text:s.task+' · '+m.work,...m.submission});
+     break;
+   }
+   case 'close':m.help='';break;
+   case 'send':case 'contact':
+     need(q||a.op==='contact','先填写关怀消息');
+     if(a.op==='send'){need(!m.msgs.some(z=>z.type==='msg'&&z.text===q&&day(z.at)===s.date),'今天已发送相同内容');m.msgs.push({type:'msg',text:q,at:now})}
+     m.contact=now;event('contact');break;
+   case 'wxKnown':{
+     const z=m?.msgs[a.index];need(z?.at===a.at&&z?.auto&&z.answer&&z.via==='群聊导入','请刷新答疑记录');z.wxAt=now;m.contact=now;event('contact');break;
+   }
+   case 'reply':{
+     const z=m.msgs[a.index];need(q&&z?.type==='q'&&!z.answer,'问题已处理或回复为空');z.answer=q;z.replied=now;z.source='运营老师确认';z.topic=z.text;z.engine='人工回复';if(a.wechat){z.wxAt=now;m.contact=now;event('contact')}
+     if(a.save)apply(s,{op:'kb',q:z.text,text:q,source:'运营老师确认'},now);
+     break;
+   }
+   case 'kb':{
+     const question=clean(short(a.q,140)),source=short(a.source,60)||'运营老师确认';
+     need(question&&q,'请填写问题和答案');
+     const found=s.kb.find(k=>k.id===a.kid||normalize(k.q)===normalize(question));
+     if(found)Object.assign(found,{q:question,a:q,source,alias:found.q===question?found.alias:''});
+     else s.kb.push({id:Math.max(0,...s.kb.map(k=>k.id))+1,q:question,a:q,source,alias:''});
+     break;
+   }
+   case 'remove':s.kb=s.kb.filter(k=>k.id!==a.kid);break;
+   case 'task':{
+     const title=short(a.title,40),due=short(a.due,16);
+     need(title&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(due)&&Number.isFinite(utc(...due.split('T'))),'请填写任务和截止时间');
+     need(day(utc(...due.split('T')))===due.slice(0,10),'截止日期无效');
+     if(a.fresh){s.taskVersion=(s.taskVersion||0)+1;s.startedAt=now;s.events=s.events.filter(e=>e.kind!=='returned');for(const u of s.members){u.rounds=[{task:s.task,done:!!u.done,claim:!!u.claim},...(u.rounds||[])].slice(0,12);u.done=0;u.contact=0;u.work='';delete u.claim;delete u.submission}}
+     s.task=title;s.due=due;break;
+   }
+   case 'rename':{
+     need(m&&a.before===m.name&&a.groupId===s.groupId,'名册已变化，请重新打开');
+     const name=String(a.text??'').trim();
+     need(validName(name)&&!s.members.some(u=>u.name===name),'请填写新的、不重复的昵称（1–16 字）');
+     m.name=name;break
+   }
+   case 'add':{
+     const {names,invalid}=namesFor(a.text,s.members);
+     need(String(a.text||'').trim().length<=5000,'名单过长，请按 5000 字以内分批添加');
+     need(names.length>0&&!invalid.length&&names.length+s.members.length<=500,'请用不重复的昵称，每个 1–16 字，最多 500 人');
+     for(const name of names)s.members.push({id:s.members.length+1,name,last:null,done:0,help:'',contact:0,msgs:[]}); break;
+   }
+   case 'import':{
+     const {out,error,blocked,duplicates}=parse(s,a.text);
+     need(!error,error);
+     need(out.length,blocked.length?'日期或任务不符，未导入任何记录':duplicates?'重复记录已跳过，无新增消息':'没有可导入的消息');
+     const v=a.review;
+     if(v){
+       need(v.date===s.date&&v.task===s.task&&v.version===(s.taskVersion||0)&&v.count===out.length,'日期、任务或记录已变化，请重新预览');
+       need(v.confirmed,'请确认日期及任务归属');
+       need(v.groupId===s.groupId&&Array.isArray(v.kinds)&&v.kinds.length===out.length&&JSON.stringify(v.keys)===JSON.stringify(reviewFor(s,out).keys),'社群或内容已变化，请重新预览');
+     }
+     need(v||out.every(r=>r.date&&r.historical),'请先确认日期和任务归属');
+     const rows=out.map((r,i)=>({...r,kind:v?v.kinds[i]:r.kind})).filter(r=>r.kind!=='skip');
+     need(rows.length&&rows.every(r=>['note','ask','help','done','both'].includes(r.kind)),'请至少选择一条有效消息');
+     need(!rows.some(r=>!r.historical&&r.at&&s.startedAt&&r.at<s.startedAt&&['done','both'].includes(r.kind)),'这条消息早于本次任务，不能改为已交');
+     for(const r of rows){
+       const at=r.at??utc(r.date||s.date,'00:00'),user=s.members.find(u=>u.id===r.id);
+       user.last=Math.max(user.last||0,at);
+       const meta={via:'群聊导入',groupId:s.groupId,task:r.task,taskVersion:r.historical?null:s.taskVersion||0,at,hasTime:r.at!=null,originalTime:r.stamp,originalText:r.original||r.q,kind:r.kind,key:r.key};
+       const msg={...meta,text:r.q,type:r.historical?'history':r.kind};
+       if(!r.historical){
+         if(['both','done'].includes(r.kind)){
+           if(!user.done&&(!user.claim||at>=user.claim.at))user.claim={...meta,text:r.q};
+           msg.type='claim';
+         }
+         if(['both','help'].includes(r.kind)){user.help=r.q;msg.type='help'}
+         if(r.kind==='ask'){
+           const k=match(s.kb,r.q);
+           Object.assign(msg,{type:'q',answer:k?.a||'',source:k?.source||'',topic:k?.q||'',auto:!!k,engine:'本地检索'});
+         }
+       }
+       user.msgs.push(msg);
+       s.seen.push(r.key);
+     }
+     break;
+   }
+   default:throw Error('不支持该操作');
+ }
+ return s;
+}
+return {namesFor,taskRef,checkTask,reviewFor,blank,seed,classify,match,day,clock,utc,stats,status,suggest,report,roll,apply,parse,clean};
+})();
+if(typeof module!=='undefined')module.exports=Camp;
+},"model":function(module,exports,require){'use strict'
+const Core=require('./core')
+const DAY=86400000
+const today=()=>Core.day()
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9)
+function need(v,msg){if(!v)throw Error(msg)}
+function field(v,max=2000){const s=String(v||'').trim();need(s.length&&s.length<=max,'请填写内容，最多 '+max+' 字');return s}
+function url(v){need(!v||/^https?:\/\/[^\s/]+(?:\/[^\s]*)?$/i.test(v),'请输入完整的 http 或 https 链接');return v||''}
+const clock=t=>Core.day(t)+' '+Core.clock(t)
+const fixedCodes={teacher:'T682415',student:'S391726'}
+function seed(demo=true,name='知行学习营'){
+ const d=today(),t=Date.now(),y=Core.day(t-DAY)
+ return {name,teacher:'林老师',rev:1,day:d,members:demo?[{id:1,name:'小林',last:t},{id:2,name:'青禾',last:t},{id:3,name:'松月',last:t-4*DAY}]:[],
+ tasks:demo?[{id:'observation',title:'记录一次生活观察',body:'写下今天观察到的一个细节，再用一句话解释它为什么值得记录。',due:d+'T21:00',ids:[1,2,3],created:t,works:{2:{text:'傍晚的路灯依次亮起来，街角的人开始加快脚步。',at:t}},link:''}]:[],
+ notes:demo?[{id:'seed',title:'学习营手册',text:'作业怎么交？在今日任务中打开提交入口，写下内容后点确认提交。\n课程回放可在班级微信群的置顶公告中找到。',at:t}]:[],
+ chat:demo?[{date:d,who:'林老师',teacher:true,text:'观察时先记录事实，再写自己的理解。'}]:[],
+ journals:demo?{[y]:{date:y,body:'先从身边的小事开始，写清楚你看到了什么。',quotes:['练习的第一步是把观察写下来。'],source:'模拟课堂记录'}}:{},reports:{},reminders:[],asks:[],demo}
+}
+function risks(g,t,m){
+ const lines=g.chat.filter(x=>x.who===m.name&&!x.teacher&&x.date===today())
+ const help=lines.filter(x=>/不会|卡住|打不开|失败|求助|没听懂/.test(x.text)).slice(-1)[0]
+ const gap=Math.floor((Date.parse(today())-Date.parse(Core.day(m.last)))/DAY)
+ const r=[]
+ if(t&&!t.works[m.id]&&t.ids.includes(m.id)&&Date.now()>Date.parse(t.due+':00+08:00'))r.push('截止后未交')
+ if(help)r.push('主动求助 · '+help.text)
+ if(gap>=3)r.push(gap+' 天无记录')
+ return r.join('；')
+}
+function report(g,d){
+ const tasks=g.tasks.filter(t=>Core.day(t.created)<=d&&(t.due.slice(0,10)>=d||Object.values(t.works).some(w=>Core.day(w.at)===d)||t.ids.some(id=>!t.works[id])))
+ const lines=tasks.map(t=>{const done=t.ids.filter(id=>t.works[id]&&Core.day(t.works[id].at)<=d);return t.title+'　已交 '+done.length+'/'+t.ids.length+'，未交 '+(t.ids.length-done.length)+' 人'})
+ const chat=g.chat.filter(x=>x.date===d)
+ const focus=g.members.map(m=>{const reasons=new Set(tasks.filter(t=>t.ids.includes(m.id)).map(t=>risks(g,t,m)).filter(Boolean));return reasons.size?m.name+' · '+[...reasons].join('，'):''}).filter(Boolean)
+ return {date:d,body:[...lines,'当日群消息 '+chat.length+' 条，站内催促 '+g.reminders.filter(r=>Core.day(r.at)===d).length+' 次。','需要关注',...(focus.length?focus:['暂无已记录的风险信号'])].join('\n')}
+}
+function teacherDay(g,d){
+ const quotes=g.chat.filter(x=>x.teacher&&x.date===d).map(x=>x.text)
+ return {date:d,body:quotes.slice(0,3).join('\n')||'当天尚未导入老师发言。',quotes,source:'本营群聊 · 老师原话'}
+}
+function roll(g){const d=today();if(g.day===d)return false
+ g.reports[g.day]??=report(g,g.day)
+ if(!g.journals[g.day])g.journals[g.day]=teacherDay(g,g.day)
+ g.day=d;g.rev++;return true}
+function passages(g){return g.notes.flatMap(n=>n.text.split(/\n+/).map(v=>({title:n.title,text:v.trim()})).filter(v=>v.text))}
+function retrieve(g,q){
+ const p=passages(g)
+ if(/退款|扣分|价格|收费|费用/.test(q))return p.find(k=>k.text.startsWith(q))||null
+ const words=x=>new Set((x.toLowerCase().replace(/[\s？?。，,]/g,'').match(/(?=(.{2}))/gu)||[]))
+ const grams=s=>{const t=s.replace(/[\s？?。，,]/g,'');return new Set(Array.from({length:Math.max(0,t.length-1)},(_,i)=>t.slice(i,i+2)))}
+ const a=grams(q),scores=p.map(k=>{const b=grams(k.text);let hits=[...a].filter(x=>b.has(x)).length;return {k,score:hits/Math.max(a.size,1),hits}}).sort((a,b)=>b.score-a.score)
+ return scores[0]&&scores[0].hits>=2&&scores[0].score>=.45&&scores[0].score>(scores[1]?.score||0)?scores[0].k:null
+}
+function parseChat(g,a){
+ const d=field(a.date,10),teacher=field(a.teacher,24)
+ need(/^\d{4}-\d\d-\d\d$/.test(d)&&d<=today()&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d,'请检查群聊日期')
+ const lines=field(a.text,80000).split(/\r?\n/).filter(s=>s.trim())
+ need(lines.length<=300,'每批最多 300 行')
+ return lines.map((line,i)=>{const m=line.match(/^\s*(?:\d{1,2}:\d\d\s+)?([^：:]{1,24})[：:]\s*(.+)$/);need(m,'第 '+(i+1)+' 行请使用「昵称：内容」格式');return {date:d,who:m[1].trim(),teacher:m[1].trim()===teacher,text:field(m[2],2000)}})
+}
+function apply(g,auth,a,ai){
+ roll(g);const {role,id}=auth,isTeacher=role==='teacher',m=g.members.find(x=>x.id===id)
+ if(!isTeacher)need(m,'学员不存在')
+ const t=g.tasks.find(x=>x.id===a.task),target=g.members.find(x=>x.id===Number(a.target))
+ const now=Date.now()
+ if(['submit','read','ask'].includes(a.op))need(!isTeacher,'请使用学员入口')
+ else need(isTeacher,'仅老师可操作')
+ switch(a.op){
+ case 'task':{
+  const due=field(a.due,16)
+  need(/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d$/.test(due)&&Number.isFinite(Date.parse(due+':00+08:00')),'请填写有效的截止时间')
+  need(g.members.length,'请先在管理设置添加学员')
+  g.tasks.unshift({id:uid(),title:field(a.title,60),body:field(a.body),due,ids:g.members.map(m=>m.id),created:now,works:{},link:url(a.link)});break
+ }
+ case 'submit':need(t&&t.ids.includes(id),'此任务未分配给你');t.works[id]={text:field(a.text,5000),at:t.works[id]?.at||now,updated:now};m.last=now;break
+ case 'remind':need(target&&t&&t.ids.includes(target.id)&&!t.works[target.id],'该学员已交或不在应交名单')
+ if(!g.reminders.some(r=>r.to===target.id&&r.task===t.id&&!r.read&&Core.day(r.at)===today()))g.reminders.unshift({id:uid(),to:target.id,task:t.id,title:t.title,text:field(a.text||'请记得完成「'+t.title+'」，截止 '+t.due.replace('T',' ')+'。'),at:now,read:false});break
+ case 'read':{const r=g.reminders.find(r=>r.id===a.id&&r.to===id);need(r,'提醒不存在');r.read=true;m.last=now;break}
+ case 'ask':{const q=field(a.text,350),k=ai||retrieve(g,q);g.asks.unshift({id:uid(),to:id,q,answer:k?.text||'本营知识库暂时没有足够依据，请向老师确认。',source:k?.title||'',mode:ai?'AI 知识库答疑':'本营知识检索',at:now});m.last=now;break}
+ case 'note':g.notes.unshift({id:uid(),title:field(a.title||'老师导入的知识',80),text:field(a.text,20000),at:now});break
+ case 'dropNote':g.notes=g.notes.filter(x=>x.id!==a.id);break
+ case 'chat':{const rows=parseChat(g,a);for(const x of rows){if(g.chat.some(c=>x.who===c.who&&x.date===c.date&&x.text===c.text))continue
+ g.chat.push(x);const u=g.members.find(m=>m.name===x.who);if(u)u.last=Math.max(u.last,Math.min(now,Date.parse(x.date+'T23:59:00+08:00')))
+ }const d=rows[0].date
+ if(!g.journals[d]?.edited)g.journals[d]=teacherDay(g,d);break}
+ case 'journal':{const d=field(a.date,10);need(/^\d{4}-\d\d-\d\d$/.test(d)&&d<=today(),'请检查日期');g.journals[d]={...teacherDay(g,d),body:field(a.text,10000),edited:true};break}
+ case 'member':{const n=field(a.name,24);need(!g.members.some(m=>m.name===n),'昵称已存在');g.members.push({id:Math.max(0,...g.members.map(m=>m.id))+1,name:n,last:now});break}
+ case 'settings':g.name=field(a.name,40);g.teacher=field(a.teacher,24);break
+ default:throw Error('未知操作')
+ }
+ g.rev++
+}
+function view(g,auth){
+ roll(g);const teacher=auth.role==='teacher',id=auth.id
+ const common={role:auth.role,name:g.name,teacher:g.teacher,day:today(),rev:g.rev,demo:g.demo,journals:Object.values({...{[today()]:teacherDay(g,today())},...g.journals}).sort((a,b)=>b.date.localeCompare(a.date))}
+ if(teacher)return {...common,members:g.members,tasks:g.tasks.map(t=>({...t,roster:t.ids.map(id=>{const m=g.members.find(m=>m.id===id);return {id,name:m.name,work:t.works[id],risk:risks(g,t,m),reminded:g.reminders.some(r=>r.to===id&&r.task===t.id&&Core.day(r.at)===today())}})})),notes:g.notes,reports:Object.values({...g.reports,[today()]:report(g,today())}).sort((a,b)=>b.date.localeCompare(a.date))}
+ return {...common,me:g.members.find(m=>m.id===id)?.name,tasks:g.tasks.filter(t=>t.ids.includes(id)).map(({id:task,title,body,due,works,link})=>({id:task,title,body,due,work:works[id],link})),reminders:g.reminders.filter(r=>r.to===id),asks:g.asks.filter(r=>r.to===id)}
+}
+module.exports={seed,apply,view,roll,passages,clock,today,fixedCodes}
+},"screens":function(module,exports,require){'use strict'
+const M=require('./model')
+const tabs={teacher:['工作台','任务布置','运营日报','知识库','管理设置'],student:['答疑','今日任务','提醒','老师日报']}
+const symbols={teacher:['▤','＋','▥','▧','⚙'],student:['◇','▤','◷','▧']}
+const btn=(label,act,value='',light=false)=>({label,act,value,light})
+const field=(key,label,placeholder='',type='input',value='')=>({key,label,placeholder,type,value})
+const block=(title,body='',buttons=[],inputs=[],tag='')=>({title,body,buttons,inputs,tag})
+const dated=d=>d.replace('T',' ')
+function screen(s,p){
+ const teacher=s.role==='teacher',index=p.tab,selected=s.tasks?.find(t=>t.id===p.task)||s.tasks?.[0]
+ const page=tabs[s.role][index],cards=[]
+ let summary='',kicker=s.day+'　/　'+(teacher?'老师端':'学员端'),stats=[],tools=[]
+ const tip=(title,body)=>cards.push(block(title,body))
+ if(teacher&&index===0){tools.push(btn('微信同步','tab',2))
+  if(!selected)cards.push(block('还没有任务','先布置一项任务，再查看提交名单。',[btn('布置任务','tab',1)]))
+  else{
+   summary=selected.title
+   const done=selected.roster.filter(r=>r.work),open=selected.roster.filter(r=>!r.work)
+   stats=[['已提交',done.length],['待提交',open.length],['需关注',selected.roster.filter(r=>r.risk).length]]
+   tools=tools.concat(s.tasks.map(t=>btn(t.title,'pick',t.id,t.id!==selected.id)))
+   cards.push({...block('未交名单','截止 '+dated(selected.due)),rows:open.map(r=>({title:r.name,body:r.risk||'等待提交',tag:r.risk?'需关注':'',buttons:[btn(r.reminded?'已催促':'催一下',r.reminded?'':'remind',r.id,r.reminded)]})),empty:open.length?'':'本项任务已全部交齐'})
+   cards.push({...block('已交名单'),rows:done.map(r=>({title:r.name,body:r.work.text,tag:r.risk||'已提交',meta:M.clock(r.work.at)})),empty:done.length?'':'还没有人提交'})
+  }
+ }
+ if(teacher&&index===1){
+  summary='布置给本营全体学员'
+  cards.push(block('发布新任务','发布后，学员的今日任务里会出现提交入口。',[btn('发布任务','publish')],[field('title','任务名称','例如，记录一次生活观察'),field('body','任务要求','学员需要完成什么？','area'),field('due','截止日期和时间（北京时间）','YYYY-MM-DD HH:mm','input',s.day+' 21:00'),field('link','补充链接（选填）','https://')]))
+  cards.push({...block('已发布任务'),rows:s.tasks.map(t=>({title:t.title,body:t.body,meta:dated(t.due)+' 截止',buttons:[btn('查看提交名单','board',t.id,true)]})),empty:s.tasks.length?'':'发布后会显示在这里'})
+ }
+ if(teacher&&index===2){
+  summary='微信同步与站内记录分开统计。微信消息仅供老师查看，不自动发布。'
+  const report=s.reports.find(r=>r.date===p.day)||s.reports[0],j=s.journals.find(j=>j.date===report.date)
+  tools=s.reports.map(r=>btn(r.date,'day',r.date,r.date!==report.date))
+  cards.push(block(report.date+' 运营日报',report.body,[btn('复制日报','copy',report.body,true)]))
+  cards.push(block('手动粘贴群消息','粘贴当天已授权的群聊。每行一条，格式为「昵称：消息」。',[btn('读取并更新日报','importChat')],[field('date','消息日期','','date',s.day),field('speaker','老师在群里的昵称','','input',s.teacher),field('messages','群聊原文','林老师：先记录事实，再写自己的理解。\n小林：我打不开作业链接。','area')]))
+  cards.push(block('给学员看的老师日报','导入的老师原话会按天保存，可在这里整理重点。',[btn('保存并发布给学员','journal')],[field('journalDate','日报日期','','date',report.date),field('journalText','课堂重点','写下学员今天需要记住的内容','area',j?.body||'')]))
+ }
+ if(teacher&&index===3){
+  summary='本营学员答疑的资料来源'
+  cards.push(block('导入知识','粘贴常见问题、标准答案或课程说明。每段写清一件事。',[btn('导入知识库','note')],[field('source','资料名称（选填）','例如，第一周课程说明'),field('knowledge','知识原文','回放在哪里？课程回放可以从班级微信群的置顶公告进入。','area')]))
+  cards.push({...block('已导入资料'),rows:s.notes.map(n=>({title:n.title,body:n.text,meta:M.clock(n.at),buttons:[btn('移除','drop',n.id,true)]})),empty:s.notes.length?'':'尚未导入本营资料'})
+ }
+ if(teacher&&index===4){
+  summary=s.name
+  cards.push({...block('成员管理','新增学员从下一项任务开始计入应交名单。',[btn('添加成员','member')],[field('member','学员昵称','输入新成员昵称')]),rows:s.members.map(m=>({title:m.name,meta:'学员体验码　'+(m.code||'')}))})
+  cards.push(block('账号设置','',[btn('保存设置','settings')],[field('camp','训练营名称','','input',s.name),field('teacher','老师昵称','','input',s.teacher)]))
+ }
+ if(!teacher&&index===0){
+  summary='向本营知识库提问'
+  cards.push(block('你想了解什么？',s.ai?'AI 会参考老师导入的本营资料回答。':'当前使用本营资料检索。',[btn('发送问题','ask')],[field('question','你的问题','例如，课程回放在哪里？','area')]))
+  for(const a of s.asks)cards.push(block(a.q,a.answer,[],[],a.source?'依据 · '+a.source:'待老师确认'))
+ }
+ if(!teacher&&index===1){
+  summary='查看要求，在这里完成提交'
+  for(const t of s.tasks){
+   const open=p.form===t.id
+   cards.push(block(t.title,t.body+'\n截止 '+dated(t.due)+(t.work?'\n提交回执 · '+M.clock(t.work.at)+'\n'+t.work.text:''),[...(t.link?[btn('查看任务链接','resource',t.link,true)]:[]),open?btn('确认提交','submit',t.id):btn(t.work?'修改提交':'进入提交入口','form',t.id)],open?[field('work','作业内容或作品链接','完成后在这里提交','area',t.work?.text||'')]:[],t.work?'已提交':t.due.replace('T',' ')<M.clock(Date.now())?'逾期待补交':'待完成'))
+  }
+  if(!s.tasks.length)tip('今天没有待办','老师发布任务后会出现在这里。')
+ }
+ if(!teacher&&index===2){
+  summary='老师发给我的进度提醒'
+  for(const r of s.reminders)cards.push(block(r.title,r.text+'\n'+M.clock(r.at),[btn('查看任务','openTask',r.task),...(r.read?[]:[btn('标记已读','read',r.id,true)])],[],r.read?'已读':'新提醒'))
+  if(!s.reminders.length)tip('暂时没有提醒','老师点击催促后，提醒会显示在这里。')
+ }
+ if(!teacher&&index===3){
+  summary='课堂重点与老师原话'
+  for(const j of s.journals)cards.push(block(j.date===s.day?'今日课堂':'往日课堂',j.body+(j.quotes.length?'\n\n老师原话\n'+j.quotes.map(v=>'“'+v+'”').join('\n'):''),[],[],j.date))
+ }
+ return {page,kicker,summary,stats:stats.map(([label,value])=>({label,value})),tools,cards,nav:tabs[s.role].map((label,i)=>({label,symbol:symbols[s.role][i],active:index===i,i})),camp:s.name,person:teacher?s.teacher:s.me}
+}
+module.exports={screen,tabs}
+},"client":function(module,exports,require){const M=require('./model')
+const {screen}=require('./screens')
+const fixed=M.fixedCodes
+function memberCode(id){return id===1?fixed.student:'SX'+String(id*317+4200)}
+function controller(io,paint,notify){
+ let s=null,role='teacher',session='',draft={},p={tab:0},pending=false,g=null,auth=null
+ const local=!io.call
+ function render(){
+  const v=s?screen(wx.reportView(s),p):null
+  for(const c of v?.cards||[])for(const f of c.inputs||[]){if(draft[f.key]===undefined)draft[f.key]=f.value;f.value=draft[f.key]}
+  paint({signed:!!s,role,code:draft.code||'',busy:pending,view:v||{},mode:local?'微信本机版':'共享训练营'})
+ }
+ function localCall(a){
+  g=io.read('classcamp-v3')||M.seed();M.roll(g)
+  if(a.op==='login'){
+   const member=g.members.find(m=>memberCode(m.id)===a.code)
+   if(a.role==='teacher'&&a.code===fixed.teacher)auth={role:'teacher',id:0}
+   else if(a.role==='student'&&member)auth={role:'student',id:member.id}
+   else throw Error('体验码与所选身份不匹配')
+  }else if(a.op)M.apply(g,auth,a)
+  io.save('classcamp-v3',g)
+  const v=M.view(g,auth);if(auth.role==='teacher')v.members=v.members.map(m=>({...m,code:memberCode(m.id)}))
+  return v
+ }
+ async function call(a){const r=local?localCall(a):await io.call(a,session);if(r.session)session=r.session;return r}
+ async function act(k,v){
+  if(pending||!k)return
+  if(k==='role'){role=v;draft={};return render()}
+  if(k==='logout'){wx.exit();s=null;session='';auth=null;draft={};p={tab:0};return render()}
+  if(k==='copy'||k==='resource')return io.open(v,k)
+  const select=(tab,values)=>{draft={};p={...p,tab,form:'',...values};render()}
+  if(k==='tab')return select(+v,{})
+  if(k==='pick')return select(0,{task:v})
+  if(k==='board')return select(0,{task:v})
+  if(k==='day')return select(2,{day:v})
+  if(k==='form'||k==='openTask')return select(1,{form:v})
+  if(k==='drop'&&!await io.confirm('从本营知识库移除这条资料？'))return
+  const task=p.task||s?.tasks?.[0]?.id
+  const f=draft
+  const actions={login:{op:'login',role,code:(f.code||'').trim().toUpperCase()},publish:{op:'task',title:f.title,body:f.body,due:f.due?.replace(' ','T'),link:f.link},remind:{op:'remind',task,target:+v},submit:{op:'submit',task:v,text:f.work},ask:{op:'ask',text:f.question},note:{op:'note',title:f.source,text:f.knowledge},drop:{op:'dropNote',id:v},read:{op:'read',id:v},importChat:{op:'chat',date:f.date,teacher:f.speaker,text:f.messages},journal:{op:'journal',date:f.journalDate,text:f.journalText},settings:{op:'settings',teacher:f.teacher,name:f.camp},member:{op:'member',name:f.member},refresh:{}}
+  if(!actions[k])return
+  pending=true;if(k!=='refresh')render()
+  try{
+   const prev=s
+   s=await call(actions[k])
+   if(k==='refresh'&&s.rev===prev?.rev)return
+   if(k!=='refresh'){draft={};p.form=''}
+   if(k==='publish'){p.tab=0;p.task=s.tasks[0].id}
+   if(k==='login'){
+      p={tab:role==='teacher'?2:1}
+      if(role==='teacher')wx.startTeacher(d=>{
+       if(!s||role!=='teacher')return
+       if(p.tab===2 && d && p.wxRange!==d){p.day=d;p.wxRange=d}
+       if(!d){p.day='';p.wxRange=''}
+       if(p.tab===2)render()
+      })
+    }
+   if(k==='importChat')p.day=f.date
+   if(!['refresh','login','ask'].includes(k))notify(({remind:'已发送到学员提醒窗口',submit:'提交成功，已计入已交名单',note:'已导入本营知识库',importChat:'群消息已读取，日报已更新',publish:'任务已发布'})[k]||'已保存')
+  }catch(e){notify(e.message||'连接失败，请重试')}finally{pending=false;if(k!=='refresh'||!Object.keys(draft).some(x=>String(draft[x]).trim()))render()}
+ }
+ render();return {act,field:(k,v)=>{draft[k]=v},poll:()=>{if(s&&!pending&&!Object.keys(draft).some(k=>String(draft[k]).trim()))act('refresh')}}
+}
+module.exports={controller}
+}};const cache={};function require(n){n=n.replace("./","");if(cache[n])return cache[n].exports;const m=cache[n]={exports:{}};factories[n](m,m.exports,require);return m.exports}
+const wx=(()=>{
+ const key=location.protocol==='http:'?(location.hash.slice(1)||sessionStorage.getItem('wx-session')||''):''
+ if(location.hash&&location.protocol==='http:'){sessionStorage.setItem('wx-session',key);history.replaceState(null,'','/')}
+ const pref='camp-wx-autogroup-1'
+ const $=id=>document.getElementById('wx-'+id), e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10)
+ const option=(v,t,sel)=>'<option value="'+e(v)+'" '+(v===sel?'selected':'')+'>'+e(t)+'</option>'
+ let epoch=0, active=false, working=false, auto=false, groups=[], group='', start='', end='', state='', err=false, last='', snap=null, filter='', query='', pg=0, day='', who='', repaint=null
+ const set=(msg,bad=false)=>{state=msg;err=bad;status()}
+ async function api(op,data={}){
+  if(!key)throw Error('请双击「启动群智管家.cmd」打开本机版。')
+  let r
+  try{r=await fetch('/'+op,{method:'POST',headers:{'Content-Type':'application/json','X-Local-Session':key},body:JSON.stringify(data),cache:'no-store'})}
+  catch{throw Error('本机服务已停止，请关闭窗口并重新启动群智管家。')}
+  const d=await r.json()
+  if(!r.ok)throw Error(d.error||'连接失败，请重试。')
+  return d
+ }
+ const clock=()=>new Date(Date.now()+28800000).toISOString().slice(11,19)
+ function status(){
+  if(!$('box'))return
+  $('msg').textContent=state+(last?'　上次成功 '+last:'')
+  $('msg').className=err?'wx-error':''
+  $('badge').textContent=auto?'自动同步中 · 60 秒':working?'正在读取':'本机只读'
+  for(const el of $('box').querySelectorAll('[data-lock]'))el.disabled=working||auto
+  for(const el of $('box').querySelectorAll('[data-read]'))el.disabled=working||!group
+  $('live').hidden=auto
+  $('pause').hidden=!auto
+  $('forget').hidden=!(snap||auto||localStorage.getItem(pref))
+ }
+ function list(){
+  if(!$('group'))return
+  const q=filter.toLowerCase().trim(),items=groups.filter(g=>g.name.toLowerCase().includes(q))
+  const counts=new Map()
+  for(const g of groups)counts.set(g.name,(counts.get(g.name)||0)+1)
+  $('group').innerHTML=option('',items.length?'选择一个微信群 · '+items.length+' 个':'没有匹配的微信群','')+items.map(g=>option(g.id,g.name+(counts.get(g.name)>1?' · '+g.id.slice(-5):''),group)).join('')
+  $('group').value=items.some(g=>g.id===group)?group:''
+  status()
+ }
+ function mount(){
+  const box=$('box');if(!box)return
+  box.innerHTML='<div class="wx-title"><div><small>微信 · 电脑端</small><h2>同步微信群聊</h2></div><span class="tag" id="wx-badge"></span></div>'+
+   '<div class="wx-grid"><label>查找群聊<input data-lock id="wx-find" placeholder="输入群名关键词" value="'+e(filter)+'"></label><label>目标群聊<select data-lock id="wx-group"></select></label></div>'+
+   '<div class="wx-grid"><label>从<input data-lock id="wx-start" type="date" max="'+today()+'" value="'+start+'"></label><label>至<input data-lock id="wx-end" type="date" max="'+today()+'" value="'+end+'"></label></div>'+
+   '<div class="row"><button class="wx-green" id="wx-live" data-read>打开微信并自动同步</button><button class="wx-green" id="wx-pause">暂停自动同步</button><button class="soft" id="wx-once" data-read>立即读取</button><button class="soft" id="wx-open">打开微信</button><button class="soft" id="wx-load" data-lock>刷新群列表</button><button class="soft" id="wx-forget">清除本次记录</button></div>'+
+   '<p id="wx-msg" role="status"></p><small>仅限已获授权的群聊，按北京时间读取，最多 31 天。自动模式从今天开始，每分钟检查一次，记住选群后下次进入老师端会自动打开微信。历史日期请点「立即读取」。</small><div id="wx-result"></div>'
+  list()
+  $('find').oninput=ev=>{filter=ev.target.value;group='';list()}
+  $('group').onchange=ev=>{group=ev.target.value;status()}
+  for(const k of ['start','end'])$(k).onchange=()=>{start=$('start').value;end=$('end').value}
+  $('open').onclick=()=>openOnly()
+  $('load').onclick=()=>load()
+  $('once').onclick=()=>sync(false)
+  $('live').onclick=()=>live()
+  $('pause').onclick=()=>pause(false)
+  $('forget').onclick=()=>pause(true)
+  results();status()
+ }
+ function results(){
+  if(!$('result'))return
+  if(!snap){$('result').innerHTML='';return}
+  const days=[...new Set(snap.rows.map(x=>x.date))]
+  const senders=[...new Set(snap.rows.map(x=>x.who))].sort((a,b)=>a.localeCompare(b,'zh-CN'))
+  if(!days.includes(day))day=''
+  if(!senders.includes(who))who=''
+  $('result').innerHTML='<div class="wx-line"></div><strong>'+e(snap.name)+'</strong><p>'+snap.start+' 至 '+snap.end+'　·　'+snap.rows.length+' 条　·　'+senders.length+' 个发言昵称</p><small>已过滤 '+snap.skipped+' 条系统消息和拍一拍。图片、语音、视频以类型显示。聊天仅在本次老师端内查看。</small>'+
+  '<div class="wx-search"><select id="wx-day" aria-label="按天查看">'+option('','全部日期',day)+days.map(d=>option(d,d,day)).join('')+'</select><select id="wx-who" aria-label="按发言人查看">'+option('','所有发言人',who)+senders.map(n=>option(n,n,who)).join('')+'</select><input id="wx-query" placeholder="搜索消息或昵称" value="'+e(query)+'"></div>'+
+  '<div class="wx-rows" id="wx-rows"></div><div class="row"><button class="soft" id="wx-prev">上一页</button><small id="wx-count"></small><button class="soft" id="wx-next">下一页</button><button class="soft" id="wx-txt">导出筛选结果 TXT</button></div>'
+  $('day').onchange=ev=>{day=ev.target.value;pg=0;table()}
+  $('who').onchange=ev=>{who=ev.target.value;pg=0;table()}
+  $('query').oninput=ev=>{query=ev.target.value;pg=0;table()}
+  $('prev').onclick=()=>{pg--;table()}
+  $('next').onclick=()=>{pg++;table()}
+  $('txt').onclick=download
+  table()
+ }
+ function filtered(){
+  const q=query.trim().toLowerCase()
+  return snap.rows.filter(r=>(!day||day===r.date)&&(!who||who===r.who)&&(!q||(r.who+' '+r.text).toLowerCase().includes(q)))
+ }
+ function table(){
+  const rows=filtered(), pages=Math.max(1,Math.ceil(rows.length/30))
+  pg=Math.min(Math.max(pg,0),pages-1)
+  $('rows').innerHTML=rows.slice(pg*30,pg*30+30).map(x=>'<article><small>'+x.date+'　'+x.clock+'　·　'+e(x.kind)+'</small><b>'+e(x.who)+'</b><p>'+e(x.text)+'</p></article>').join('')||'<p>所选范围内没有匹配的消息。</p>'
+  $('rows').scrollTop=0
+  $('count').textContent=rows.length+' 条　'+(pg+1)+' / '+pages+' 页'
+  $('prev').disabled=!pg;$('next').disabled=pg>=pages-1;$('txt').disabled=!rows.length
+ }
+ async function download(){
+  if(!window.showSaveFilePicker){toast('请用本机版 Edge 窗口打开后再导出');return}
+  const text='\uFEFF'+snap.name+'\r\n'+filtered().map(x=>x.date+' '+x.clock+'  '+x.who+'  【'+x.kind+'】\r\n'+x.text).join('\r\n\r\n')
+  try{
+   const f=await showSaveFilePicker({suggestedName:'群消息_'+snap.start+'_'+snap.end+'.txt',types:[{description:'请选择 D 盘保存',accept:{'text/plain':['.txt']}}]})
+   const w=await f.createWritable();await w.write(text);await w.close();toast('已导出筛选结果')
+  }catch(x){if(x.name!=='AbortError')toast('导出失败，请检查保存位置')}
+ }
+ async function openOnly(){
+  const t=epoch
+  try{await api('open');if(t===epoch)set('已请求打开微信。登录后请等待电脑端同步完成。')}
+  catch(x){if(t===epoch)set(x.message,true)}
+ }
+ async function load(resume=false){
+  if(working||!active)return
+  const t=epoch;working=true;set('正在读取本机已配置账号的群列表…')
+  try{
+   const out=await api('groups')
+   if(t!==epoch)return
+   groups=out.groups
+   if(resume)group=localStorage.getItem(pref)||''
+   if(!groups.some(x=>x.id===group))group=''
+   list();set(group?'已连接本机导出工具。':'选择要读取的群聊。若需最新消息，请先登录对应的电脑微信。')
+  }catch(x){if(t===epoch)set(x.message,true);return}
+  finally{if(t===epoch){working=false;status()}}
+  if(resume&&group&&t===epoch)live()
+ }
+ async function live(){
+  if(!active||working||!group)return
+  const t=epoch
+  auto=true;start=end=today();localStorage.setItem(pref,group)
+  if($('start')){$('start').value=start;$('end').value=end}
+  working=true;set('正在打开微信…')
+  try{await api('open')}catch(x){if(t===epoch){working=auto=false;localStorage.removeItem(pref);set(x.message,true)}return}
+  if(t===epoch){working=false;sync(false)}
+ }
+ async function sync(tick){
+  if(!active||working||!group)return
+  if(auto)start=end=today()
+  const t=epoch;working=true;set('正在读取所选群的本机消息…')
+  try{
+   const result=await api('read',{group,start,end,version:tick?snap?.version:undefined})
+   if(t!==epoch)return
+   last=clock()
+   if(!result.unchanged){
+    if(group!==snap?.group||start!==snap?.start||end!==snap?.end){day=who=query='';pg=0}
+    snap=result;repaint(result.end)
+   }
+   set((result.unchanged?'本机消息没有变化。':snap.rows.length?'已更新消息和运营日报。':'这段时间没有可显示的本机消息。')+(auto?' 等待电脑微信同步新消息。':''))
+  }catch(x){if(t===epoch)set(x.message+(snap?' 下方保留上次读取结果。':''),true)}
+  finally{if(t===epoch){working=false;status()}}
+ }
+ function pause(clear){
+  ++epoch;working=auto=false;localStorage.removeItem(pref)
+  if(clear){snap=null;last=day=who=query=filter=group='';pg=0;repaint('')}
+  set(clear?'已清除本次微信记录和自动同步选群。':'已停止自动同步。可选择其他群或日期。')
+ }
+ function exit(){
+  ++epoch;active=working=auto=false;groups=[];snap=null;pg=0;group=filter=last=day=who=query=state='';repaint=null
+ }
+ function startTeacher(fn){exit();active=true;start=end=today();repaint=fn;load(true)}
+ function reportView(v){
+  if(!active||!snap||v.role!=='teacher')return v
+  const reports=new Map(v.reports.map(r=>[r.date,r]))
+  const groupsByDay=new Map()
+  for(let d=snap.start;d<=snap.end;d=new Date(Date.parse(d)+86400000).toISOString().slice(0,10))groupsByDay.set(d,[])
+  for(const r of snap.rows)groupsByDay.get(r.date)?.push(r)
+  for(const [date,rows] of groupsByDay){
+   const users=new Map()
+   for(const r of rows)users.set(r.who,(users.get(r.who)||0)+1)
+   const hot=[...users].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,c])=>n+' '+c+' 条').join('、')
+   const help=rows.filter(r=>['文本','引用回复'].includes(r.kind)&&/求助|打不开|没听懂|卡住了|不会操作|无法提交|提交失败/.test(r.text.split('↳ 回复')[0]))
+   const base=reports.get(date)
+   const body=['微信群 · '+snap.name,rows.length+' 条消息，'+users.size+' 个发言昵称',hot?'发言较多　'+hot:'',help.length?'可能需要帮助（关键词匹配）\n'+help.slice(-5).map(x=>x.clock+' '+x.who+'　'+x.text.split('↳ 回复')[0].slice(0,90)).join('\n'):'',base?'\n训练营站内记录（单独统计）\n'+base.body:''].filter(Boolean).join('\n')
+   reports.set(date,{date,body})
+  }
+  return {...v,reports:[...reports.values()].sort((a,b)=>b.date.localeCompare(a.date))}
+ }
+ setInterval(()=>{if(auto&&active&&!working)sync(true)},60000)
+ if(key){
+  api('ping').catch(()=>{})
+  window.addEventListener('pagehide',()=>{fetch('/leave',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-Local-Session':key},body:'{}'}).catch(()=>{})})
+ }
+ setInterval(()=>{if(key)api('ping').catch(()=>{})},30000)
+ return {mount,startTeacher,exit,reportView}
+})()
+
+const {controller}=require('client')
+const keySafe=()=>location.protocol==='http:'&&!!sessionStorage.getItem('wx-session')
+const root=document.getElementById('app')
+const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+let current
+const button=b=>'<button '+(current.busy||!b.act?'disabled':'')+' class="'+(b.light?'soft':'action')+'" data-act="'+b.act+'" data-val="'+escape(b.value)+'">'+escape(b.label)+'</button>'
+const inputs=fields=>(fields||[]).map(f=>'<label>'+escape(f.label)+(f.type==='area'?'<textarea data-key="'+f.key+'" placeholder="'+escape(f.placeholder)+'">'+escape(f.value)+'</textarea>':'<input data-key="'+f.key+'" value="'+escape(f.value)+'" placeholder="'+escape(f.placeholder)+'" '+(f.type==='date'?'type="date"':'')+'>')+'</label>').join('')
+function render(s){
+ current=s
+ const v=s.view
+ const mast='<header><b class="brand">群智管家<span>学习营里的日常助手</span></b><small>'+s.mode+'</small></header>'
+ if(!s.signed){root.innerHTML=mast+'<main class="login">'+(!keySafe()?'<section class="card"><strong>请从「启动群智管家.cmd」进入微信本机版</strong><p>单独打开网页只能使用手动功能。</p></section>':'')+'<div class="hero"><small>训练营入口</small><h1>进入我的学习营</h1><p>老师登录后，可选择微信群同步消息。</p><div class="scene">✦<span>一起学，也照顾好每一步。</span></div></div><section class="card"><div class="roles">'+['teacher','student'].map(k=>button({label:k==='teacher'?'老师登录':'学员登录',act:'role',value:k,light:k!==s.role})).join('')+'</div><label>体验码<input data-key="code" value="'+escape(s.code)+'" maxlength="32" placeholder="请输入'+(s.role==='teacher'?'老师':'学员')+'体验码" autocomplete="off"></label>'+button({label:'进入'+(s.role==='teacher'?'老师':'学员')+'端',act:'login'})+'</section></main>';return}
+ const wxTab=s.role==='teacher'&&v.page==='运营日报'
+ const rows=c=>(c.rows||[]).map(r=>'<div class="listrow"><div class="row"><b>'+escape(r.title)+'</b>'+(r.tag?'<span class="tag">'+escape(r.tag)+'</span>':'')+'</div><p>'+escape(r.body)+'</p><small>'+escape(r.meta)+'</small><div class="row">'+(r.buttons||[]).map(button).join('')+'</div></div>').join('')
+ root.innerHTML=mast+'<main class="workspace '+s.role+'"><section class="hero"><small>'+v.kicker+'</small><h1>'+escape(v.page)+'</h1><p>'+escape(v.summary)+'</p><div class="identity">'+escape(v.camp)+' · '+escape(v.person)+button({label:'切换身份 ›',act:'logout',light:true})+'</div></section>'+(v.stats.length?'<div class="stats">'+v.stats.map(t=>'<div><strong>'+t.value+'</strong><small>'+t.label+'</small></div>').join('')+'</div>':'')+(wxTab?'<section class="card" id="wx-box"></section>':'')+'<div class="row tools">'+v.tools.map(button).join('')+'</div><div class="cards">'+v.cards.map(c=>'<section class="card">'+(c.tag?'<span class="tag">'+escape(c.tag)+'</span>':'')+'<h2>'+escape(c.title)+'</h2><p>'+escape(c.body)+'</p>'+inputs(c.inputs)+'<div class="row">'+c.buttons.map(button).join('')+'</div>'+rows(c)+'<small>'+escape(c.empty)+'</small></section>').join('')+'</div><nav>'+v.nav.map(n=>'<button class="'+(n.active?'on':'')+'" data-act="tab" data-val="'+n.i+'"><span>'+n.symbol+'</span>'+n.label+'</button>').join('')+'</nav></main>'
+ if(wxTab)wx.mount()
+}
+const io={read:k=>JSON.parse(localStorage.getItem(k)||'null'),save:(k,v)=>localStorage.setItem(k,JSON.stringify(v)),confirm:async t=>confirm(t),open:async(t,k)=>{if(k==='resource'){window.open(t,'_blank','noopener');return}try{await navigator.clipboard.writeText(t);toast('已复制')}catch{prompt('复制以下内容',t)}}}
+if(document.body.dataset.mode==='online')io.call=async(data,key)=>{
+ const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(key||'')},body:JSON.stringify(data)})
+ const out=await r.json();if(!r.ok)throw Error(out.error||'请求失败');return out
+}
+let timer
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,4000)}
+const app=controller(io,render,toast)
+root.oninput=e=>{const k=e.target.dataset.key;if(k)app.field(k,e.target.value)}
+root.onclick=e=>{const b=e.target.closest('[data-act]');if(b){app.act(b.dataset.act,b.dataset.val);if(['tab','board','openTask'].includes(b.dataset.act))window.scrollTo(0,0)}}
+root.onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.key==='code')app.act('login')}
+setInterval(()=>{if(!document.hidden)app.poll()},5000)
+</script></body></html>

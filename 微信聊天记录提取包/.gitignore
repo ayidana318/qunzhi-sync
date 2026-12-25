@@ -1,0 +1,11 @@
+.private/
+.runtime/
+微信导出结果/
+__pycache__/
+*.py[cod]
+.DS_Store
+*captured_keys*
+status.json
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信聊天记录提取器 (Win & Mac)"
+  short_description: "全自动只读导出电脑微信群聊记录为 Markdown、CSV 与可搜索离线网页（支持按发言人筛选）"
+  default_prompt: "帮我检查本机微信环境，并把指定微信群最近的聊天记录导出来。"
